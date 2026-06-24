@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Social Media for SEO &amp; AI Visibility — Laventus Digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&display=swap');
+:root{
+  --bg:#000;--blue:#4FA4FF;--purple:#8A4DFF;--cyan:#00d4ff;
+  --green:#22c55e;--amber:#f59e0b;--white:#fff;
+  --muted:rgba(255,255,255,0.55);
+  --card:rgba(255,255,255,0.06);
+  --cb:rgba(255,255,255,0.12);
+  --grad:linear-gradient(90deg,#4FA4FF,#8A4DFF);
+  --box:1440px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--white);width:100vw;height:100vh}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden;display:flex;flex-direction:column}
+.slide.active{opacity:1;pointer-events:all}
+.slide.amb::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 80% 20%,rgba(79,164,255,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 20% 80%,rgba(138,77,255,.08) 0%,transparent 70%);pointer-events:none}
+.slide.amb::after{content:'';position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(79,164,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(79,164,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.si{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;height:100%}
+.box{width:100%;max-width:var(--box);margin:0 auto;padding:28px 60px 54px;display:flex;flex-direction:column;height:100%}
+.tb{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;margin-bottom:14px}
+.tb-l{display:flex;align-items:center;gap:16px}
+.ls{width:1px;height:24px;background:rgba(255,255,255,.2)}
+.sl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:0}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ey{font-size:16px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+h2{font-size:clamp(24px,2.6vw,38px);font-weight:800;line-height:1.15}
+h3{font-size:clamp(15px,1.45vw,19px);font-weight:700;line-height:1.3}
+.bt{font-size:clamp(15px,1.2vw,17px);font-weight:400;line-height:1.65;color:rgba(255,255,255,.8)}
+.bt strong{color:var(--white);font-weight:700}
+.ct{font-size:15px;font-weight:800;margin-bottom:4px;transition:color .3s}
+.sm{font-size:14px;color:rgba(255,255,255,.6);line-height:1.5}
+.sm strong{color:var(--white)}
+.gl{height:1px;background:var(--grad);opacity:.35;margin:8px 0;flex-shrink:0}
+.card{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--cb);border-radius:14px;padding:14px 18px;transition:all .3s ease}
+.card:hover{border-color:transparent;background-image:linear-gradient(rgba(10,10,20,.88),rgba(10,10,20,.88)),linear-gradient(135deg,#4189d7,#7E3AF2);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:-8px -8px 28px rgba(65,137,215,.2),8px 8px 28px rgba(126,58,242,.2)}
+.card:hover .ct{color:var(--cyan)!important}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.four{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:11px}
+.callout-green{border-left:3px solid var(--green);border-radius:0 12px 12px 0;background:rgba(34,197,94,.07);padding:12px 18px}
+.callout-blue{border-left:3px solid var(--blue);border-radius:0 12px 12px 0;background:rgba(79,164,255,.07);padding:12px 18px}
+.callout-amber{border-left:3px solid var(--amber);border-radius:0 12px 12px 0;background:rgba(245,158,11,.07);padding:12px 18px}
+.callout-red{border-left:3px solid #ff7a5a;border-radius:0 12px 12px 0;background:rgba(255,122,90,.07);padding:12px 18px}
+.blist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.bitem{display:flex;gap:10px;align-items:flex-start}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--grad);margin-top:6px;flex-shrink:0}
+.bdot.green{background:var(--green)}
+.bdot.blue{background:var(--blue)}
+.bdot.amber{background:var(--amber)}
+.bdot.red{background:#ff7a5a}
+.btxt{font-size:clamp(14px,1.15vw,16px);line-height:1.6;color:rgba(255,255,255,.8)}
+.btxt strong{color:var(--white)}
+.stag{display:inline-flex;align-items:center;background:var(--grad);color:white;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:100;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1)}
+.nb{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:all .25s ease}
+.nb:hover{color:var(--white);border-color:transparent;background:linear-gradient(rgba(10,10,20,.9),rgba(10,10,20,.9)) padding-box,linear-gradient(135deg,#4FA4FF,#8A4DFF) border-box;box-shadow:0 0 14px rgba(79,164,255,.45),0 0 28px rgba(138,77,255,.2)}
+.nd{display:flex;gap:6px;align-items:center}
+.ndot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .25s}
+.ndot.active{background:var(--blue);transform:scale(1.3)}
+.nc{font-size:12px;font-weight:700;color:var(--muted);min-width:36px;text-align:center}
+.a1{animation:fadeUp .5s ease both}
+.a2{animation:fadeUp .5s ease .12s both}
+.a3{animation:fadeUp .5s ease .22s both}
+.a4{animation:fadeUp .5s ease .32s both}
+.a5{animation:fadeUp .5s ease .42s both}
+.a6{animation:fadeUp .5s ease .52s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.tbl td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;line-height:1.45}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td strong{color:var(--white)}
+.num-badge{width:28px;height:28px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0}
+.stat-box{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:18px 20px;text-align:center}
+.stat-num{font-size:clamp(32px,3.2vw,50px);font-weight:900;line-height:1;margin-bottom:5px}
+.stat-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat-sub{font-size:12px;color:rgba(255,255,255,.4);line-height:1.4;margin-top:3px}
+.pipe-step{flex:1;min-width:0;background:var(--card);border:1px solid var(--cb);border-radius:12px;padding:12px 14px}
+.pipe-tool{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.pipe-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.45}
+</style>
+</head>
+<body>
+<div class="deck">
+
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S1: HERO
+════════════════════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div class="si" style="justify-content:center;align-items:center;text-align:center;padding:60px">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(79,164,255,.07) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 30% 70%,rgba(138,77,255,.07) 0%,transparent 60%);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(79,164,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(79,164,255,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none"></div>
+
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:860px">
+
+      <div class="a1" style="margin-bottom:20px">
+        <span class="stag">Off-Site Strategy &nbsp;·&nbsp; Laventus Digital</span>
+      </div>
+
+      <h1 class="a2" style="font-size:clamp(36px,4.4vw,66px);font-weight:900;line-height:1.05;margin-bottom:22px">
+        <span class="gt">Social Media</span><br>for SEO &amp; AI Visibility
+      </h1>
+
+      <p class="a3 bt" style="max-width:560px;margin-bottom:48px;font-size:clamp(16px,1.35vw,20px)">
+        A practical off-site strategy for <strong>one person, six clients</strong> — built around the three channels that move the needle for traditional link building and AI citation.
+      </p>
+
+      <div class="a4" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.28);border-radius:12px;padding:12px 26px">
+          <div style="width:9px;height:9px;border-radius:50%;background:#ff6200;flex-shrink:0"></div>
+          <span style="font-weight:800;font-size:16px;letter-spacing:.03em">Reddit</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(0,119,210,.12);border:1px solid rgba(0,119,210,.3);border-radius:12px;padding:12px 26px">
+          <div style="width:9px;height:9px;border-radius:50%;background:#0077d2;flex-shrink:0"></div>
+          <span style="font-weight:800;font-size:16px;letter-spacing:.03em">LinkedIn</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(255,0,0,.09);border:1px solid rgba(255,0,0,.25);border-radius:12px;padding:12px 26px">
+          <div style="width:9px;height:9px;border-radius:50%;background:#ff0000;flex-shrink:0"></div>
+          <span style="font-weight:800;font-size:16px;letter-spacing:.03em">YouTube</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S2: THE MECHANISM
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s2">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">THE MECHANISM &nbsp;·&nbsp; 2 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1">Understanding the Value</p>
+        <h2 class="a2" style="margin-bottom:6px">Social doesn't build links directly.<br><span class="gt">It builds the conditions for links.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">Most social media links are <strong>nofollow or ugc tagged</strong> — they pass no PageRank directly. The SEO value is almost entirely indirect. The AI citation value works on entirely different principles.</p>
+
+        <div class="sp a3" style="margin-bottom:12px">
+          <div class="callout-amber">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Traditional SEO</p>
+            <p class="sm">Social acts as a <strong>distribution layer</strong>. Content gets amplified, the right people — journalists, bloggers, newsletter writers — see it and link from their own sites. Those editorial links are what move rankings. Social is the trigger, not the link itself.</p>
+          </div>
+          <div class="callout-green">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px">AI Citation &nbsp;·&nbsp; AEO / GEO</p>
+            <p class="sm">The goal is <strong>consistent brand mentions in relevant contexts</strong>. LLMs learn associations — when people discuss a topic, which brands come up? Third-party mentions of your brand, prompted by genuine participation, outperform self-promotion significantly.</p>
+          </div>
+        </div>
+
+        <div class="callout-blue a4">
+          <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5px">The Distinguishing Signal</p>
+          <p class="sm">AI systems are increasingly able to distinguish brands that are talked <em style="color:rgba(255,255,255,.75)">about</em> versus brands that are just talking <em style="color:rgba(255,255,255,.75)">at</em> people. Consistent, genuine participation in conversations your clients can add real value to — not broadcasting — is what builds AI citation authority over time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S3: WHY THESE THREE CHANNELS
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s3">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">PLATFORM SELECTION &nbsp;·&nbsp; 3 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1">Platform Selection</p>
+        <h2 class="a2" style="margin-bottom:5px">Three channels. <span class="gt">One person. Six clients.</span></h2>
+        <p class="bt a2" style="margin-bottom:12px">Every other platform was considered and set aside. These three were chosen for the best return per hour across both traditional SEO and AI citation building at this team size. Doing everything at 20% effort produces worse results than three channels done properly.</p>
+        <div class="gl a2"></div>
+
+        <div class="tp a3" style="margin-bottom:12px">
+          <div class="card">
+            <div style="width:9px;height:9px;border-radius:50%;background:#ff6200;margin-bottom:10px"></div>
+            <p class="ct">Reddit</p>
+            <p class="sm">Google has a confirmed data-sharing deal with Reddit. It is one of the most heavily indexed UGC platforms and a major source in LLM training datasets. Authentic participation here builds signals that compound over months and years, not days.</p>
+          </div>
+          <div class="card">
+            <div style="width:9px;height:9px;border-radius:50%;background:#0077d2;margin-bottom:10px"></div>
+            <p class="ct">LinkedIn</p>
+            <p class="sm">Articles and posts index directly in Google. Reshared thought leadership generates brand mentions across professional sites, blogs, and newsletters — all content that feeds into AI training corpora. Long-form articles are cited by AI tools regularly.</p>
+          </div>
+          <div class="card">
+            <div style="width:9px;height:9px;border-radius:50%;background:#ff0000;margin-bottom:10px"></div>
+            <p class="ct">YouTube</p>
+            <p class="sm">One video creates four indexable assets: transcript, description, chapters, and page embed. Perplexity cites YouTube directly. The effort-to-output ratio is significantly better than it looks — especially when powered by an AI production pipeline.</p>
+          </div>
+        </div>
+
+        <div class="callout-red a4">
+          <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff7a5a;margin-bottom:5px">What we are not doing — and why</p>
+          <p class="sm"><strong>Twitter/X</strong> — behind a login wall, diminished Google indexing. <strong>TikTok</strong> — distribution only via Shorts cross-post, not a primary channel. <strong>Pinterest, Facebook, Instagram</strong> — negligible SEO or AI citation value at this scale and team size. Each of these is a real trade-off, not an oversight.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S4: REDDIT — WHY
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s4">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">REDDIT &nbsp;·&nbsp; 4 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1" style="color:#ff6200">Reddit</p>
+        <h2 class="a2" style="margin-bottom:5px">The single most important channel for<br><span class="gt">both Google and AI SEO.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">Reddit is not just a social platform. It is infrastructure for Google's ranking signals and for LLM training datasets simultaneously. No other channel delivers on both in the same way.</p>
+
+        <div class="sp a3">
+          <div class="callout-amber">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Google Data Partnership</p>
+            <p class="sm">Google has a confirmed data-sharing agreement with Reddit. Reddit is crawled and indexed more aggressively than almost any other user-generated content platform. Rankings influenced by Reddit threads are well documented and consistent.</p>
+          </div>
+          <div class="callout-green">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px">LLM Training Data</p>
+            <p class="sm">Reddit is one of the most heavily represented sources in publicly available LLM training datasets. A brand that consistently shows up in Reddit discussions around a specific topic gets embedded into AI associations for that topic.</p>
+          </div>
+          <div class="callout-blue">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px">Third-Party Credibility</p>
+            <p class="sm">Unlike a website or social post, Reddit mentions are <strong>third-party signals</strong>. When someone else references or recommends your client's brand in a thread — prompted by genuine participation — that carries significantly more weight with AI systems than any owned content.</p>
+          </div>
+          <div class="callout-red">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff7a5a;margin-bottom:6px">The Compounding Effect</p>
+            <p class="sm">Reddit threads rank in Google for years. A helpful answer posted today continues to drive brand visibility and send authority signals to AI crawlers indefinitely — unlike social posts that disappear from feeds within hours of being published.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S5: REDDIT — WHAT TO DO
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s5">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">REDDIT &nbsp;·&nbsp; 5 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1" style="color:#ff6200">Reddit — What to Do</p>
+        <h2 class="a2" style="margin-bottom:5px">Genuine participation, <span class="gt">not promotion.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">The entire value of Reddit rests on one principle: being useful first, always. Every tactical decision flows from that. The moment participation looks promotional, the community rejects it and the SEO value collapses with it.</p>
+
+        <div class="sp a3" style="margin-bottom:12px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="num-badge">1</div>
+                <div>
+                  <p class="ct" style="margin-bottom:2px">Find the right subreddits</p>
+                  <p class="sm">Identify 2-3 active subreddits per client where their audience genuinely asks questions. Look for communities with regular activity and unanswered questions — not just large subscriber counts.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="num-badge">2</div>
+                <div>
+                  <p class="ct" style="margin-bottom:2px">Monitor weekly, reply genuinely</p>
+                  <p class="sm">Spend 15 minutes per client per week monitoring for questions the client can answer with real expertise. One well-written, genuinely helpful reply per week per client. Quality over volume.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="num-badge">3</div>
+                <div>
+                  <p class="ct" style="margin-bottom:2px">No unsolicited links or promotion</p>
+                  <p class="sm">Never drop a link unless explicitly asked. Never mention the brand unless it is directly relevant and genuinely the best answer. Brand name should be visible in the account profile, not forced into replies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="num-badge">4</div>
+                <div>
+                  <p class="ct" style="margin-bottom:2px">Use a branded, credible account</p>
+                  <p class="sm">Account profile should clearly identify the brand. Build up karma over time through consistent helpful participation. Low-karma accounts with no history are dismissed and flagged by moderators.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="num-badge">5</div>
+                <div>
+                  <p class="ct" style="margin-bottom:2px">Batch Monday, post Tuesday</p>
+                  <p class="sm">Monitor all six clients in one focused Reddit session on Monday. Draft replies then. Post on Tuesday. This is the key to making it manageable — context switching per client throughout the week is what makes it unsustainable.</p>
+                </div>
+              </div>
+            </div>
+            <div class="callout-red">
+              <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff7a5a;margin-bottom:5px">The Rule</p>
+              <p class="sm">If you are writing a reply and wondering whether to include a link — don't. That moment of hesitation is the signal. Reddit communities are exceptionally good at identifying promotional intent, and even one poorly judged reply can damage months of goodwill.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S6: LINKEDIN — WHY & WHAT
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s6">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">LINKEDIN &nbsp;·&nbsp; 6 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1" style="color:#0077d2">LinkedIn</p>
+        <h2 class="a2" style="margin-bottom:5px">Posts index in Google.<br><span class="gt">Mentions feed AI training corpora.</span></h2>
+        <div class="gl a2"></div>
+
+        <div class="sp a3" style="margin-bottom:12px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)">Why LinkedIn Works</p>
+            <div class="callout-blue">
+              <p class="sm"><strong>Indexed by Google directly.</strong> LinkedIn articles and native posts appear in Google search results. This is not common for social content — it makes LinkedIn a source of indexable brand mentions in a way Facebook and Instagram are not.</p>
+            </div>
+            <div class="callout-blue">
+              <p class="sm"><strong>Resharing creates professional ecosystem mentions.</strong> When a post gets reshared, it generates brand references across professional blogs, newsletters, and other LinkedIn profiles — all content that feeds AI training datasets.</p>
+            </div>
+            <div class="callout-blue">
+              <p class="sm"><strong>Long-form articles are cited by AI tools.</strong> Perplexity, ChatGPT, and similar tools regularly surface LinkedIn articles as sources. A well-structured article answering a specific question is functionally equivalent to a blog post for AI citation purposes.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)">What to Do</p>
+            <div class="callout-green">
+              <p class="sm"><strong>One substantive post per week per client.</strong> Not a link drop. Not a promotion. An actual opinion, observation, or short answer to a common question in their space. The bar is lower than most people think — 150-200 words with a clear point of view is sufficient.</p>
+            </div>
+            <div class="callout-green">
+              <p class="sm"><strong>Lead with the point, not the context.</strong> The first line determines whether anyone reads the rest. State the insight or answer immediately — don't build to it. "Three things we see go wrong with Invisalign cases" outperforms "We have been working with Invisalign for 10 years."</p>
+            </div>
+            <div class="callout-amber">
+              <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:5px">The Weekly Rhythm</p>
+              <p class="sm">Schedule all six clients' posts in a single session every Tuesday. Write them in batches — tone, format, and length become faster to produce when you are doing all six consecutively. Each post takes 15-20 minutes once you have the rhythm.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S7: YOUTUBE — THE MULTI-ASSET ADVANTAGE
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s7">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">YOUTUBE &nbsp;·&nbsp; 7 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1" style="color:#ff0000">YouTube</p>
+        <h2 class="a2" style="margin-bottom:5px">One video. <span class="gt">Four indexable assets.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">YouTube is different from every other platform because the SEO value does not live in the video itself — it lives in what surrounds it. The transcript, description, chapters, and page embeds are what Google and AI tools actually read and cite.</p>
+
+        <div class="four a3" style="margin-bottom:12px">
+          <div class="card">
+            <p style="font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px">Transcript</p>
+            <p class="sm">The single most important element. Always upload a corrected transcript — this is the text AI crawlers actually read. A clean 4-minute transcript is functionally a short article for indexing purposes. Never skip this step.</p>
+          </div>
+          <div class="card">
+            <p style="font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">Description</p>
+            <p class="sm">Write a genuine 150-200 word description covering what the video answers — not "check out our video." This is indexed by Google and read by AI crawlers separately from the transcript. Treat it as a standalone short article.</p>
+          </div>
+          <div class="card">
+            <p style="font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:6px">Chapters</p>
+            <p class="sm">Timestamp every distinct point. Chapters are pulled directly into Google search results as rich features. They also signal to AI tools that the video covers distinct, addressable topics — making individual sections citable.</p>
+          </div>
+          <div class="card">
+            <p style="font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Page Embed</p>
+            <p class="sm">Embed the video on the corresponding FAQ or blog page. This adds dwell time and signals to Google that the page is authoritative on that question. It also creates a second indexable format on the same URL — text and video together.</p>
+          </div>
+        </div>
+
+        <div class="callout-blue a4">
+          <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5px">The AI Citation Advantage</p>
+          <p class="sm">Perplexity cites YouTube directly and regularly. The short answer format — one specific question, answered in 3-5 minutes — is what AI tools prefer because it is tightly topical. A 20-minute general overview is far less citable than a 4-minute specific answer. Keep videos focused and lead with the answer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S8: THE FAQ VIDEO SYSTEM
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s8">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">THE FAQ SYSTEM &nbsp;·&nbsp; 8 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1">The FAQ Video Opportunity</p>
+        <h2 class="a2" style="margin-bottom:5px">115 FAQs. 38 videos. <span class="gt">460 platform posts.</span> One production run.</h2>
+        <div class="gl a2"></div>
+
+        <div class="four a3" style="margin-bottom:14px">
+          <div class="stat-box">
+            <div class="stat-num" style="color:rgba(255,255,255,.4)">115</div>
+            <div class="stat-lbl">Source FAQs</div>
+            <div class="stat-sub">Existing on-page content</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">38</div>
+            <div class="stat-lbl">Standard Videos</div>
+            <div class="stat-sub">3 FAQs per video, 2-4 mins</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">115</div>
+            <div class="stat-lbl">Shorts Created</div>
+            <div class="stat-sub">1 per FAQ, under 60 seconds</div>
+          </div>
+          <div class="stat-box" style="border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.06)">
+            <div class="stat-num" style="color:var(--green)">460</div>
+            <div class="stat-lbl">Total Platform Posts</div>
+            <div class="stat-sub">YouTube · Reels · TikTok · Facebook</div>
+          </div>
+        </div>
+
+        <div class="sp a4">
+          <div class="callout-blue">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px">Shorts-First Workflow</p>
+            <p class="sm">Produce each FAQ as a standalone Short first — one question, one answer, under 60 seconds. Then stitch three related Shorts together with a 10-second connecting intro to make one standard video. The standard video is assembly work, not a separate production. Additional time per video: 15-20 minutes once the Shorts are finished.</p>
+          </div>
+          <div class="callout-amber">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Title Format — Critical Detail</p>
+            <p class="sm">"3 FAQs about Invisalign" is a weak title for SEO and AI citation. <strong>Lead with the actual question.</strong> "Does Invisalign hurt?" outperforms the grouped title because it matches how people search and how they ask AI tools. The other two FAQs still get indexed via the transcript — the title earns the match. Group the three questions thematically so the lead title genuinely represents the video.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S9: THE AI PRODUCTION PIPELINE
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s9">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">AI PIPELINE &nbsp;·&nbsp; 9 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1">The AI Production Pipeline</p>
+        <h2 class="a2" style="margin-bottom:5px">20-25 hours per client manually. <span class="gt">5-7 hours with AI.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">Every stage of the FAQ video production workflow can be handled by a specific AI tool. The human role shifts from production to review — checking outputs, not creating them.</p>
+
+        <div class="a3" style="display:flex;align-items:stretch;gap:6px;margin-bottom:14px">
+          <div class="pipe-step">
+            <div class="num-badge" style="margin-bottom:8px;width:24px;height:24px;font-size:12px">1</div>
+            <p class="pipe-tool" style="color:var(--blue)">Claude</p>
+            <p class="pipe-desc">Cluster all FAQs into thematic groups. Write all Short scripts. Generate standard video intros. Produce all titles, descriptions, and transcripts in one batch session per client.</p>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--muted);font-size:16px;padding:0 2px;flex-shrink:0">&#8594;</div>
+          <div class="pipe-step">
+            <div class="num-badge" style="margin-bottom:8px;width:24px;height:24px;font-size:12px">2</div>
+            <p class="pipe-tool" style="color:var(--purple)">ElevenLabs</p>
+            <p class="pipe-desc">Clone the client's voice from 5 minutes of audio — one setup, used for all 115 videos. Bulk generate all voiceovers from Claude's scripts in a single session.</p>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--muted);font-size:16px;padding:0 2px;flex-shrink:0">&#8594;</div>
+          <div class="pipe-step">
+            <div class="num-badge" style="margin-bottom:8px;width:24px;height:24px;font-size:12px">3</div>
+            <p class="pipe-tool" style="color:var(--cyan)">Pictory / InVideo</p>
+            <p class="pipe-desc">Script and voiceover in, branded video out. Auto-assembles with stock footage and text overlays. Human review: 2-3 minutes per video to check for errors or wrong footage.</p>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--muted);font-size:16px;padding:0 2px;flex-shrink:0">&#8594;</div>
+          <div class="pipe-step">
+            <div class="num-badge" style="margin-bottom:8px;width:24px;height:24px;font-size:12px">4</div>
+            <p class="pipe-tool" style="color:var(--green)">Captions.ai</p>
+            <p class="pipe-desc">Auto-generates styled on-screen captions from audio, formatted for vertical video. Applied in one click across all Shorts. Captions are non-negotiable for short-form performance across all platforms.</p>
+          </div>
+          <div style="display:flex;align-items:center;color:var(--muted);font-size:16px;padding:0 2px;flex-shrink:0">&#8594;</div>
+          <div class="pipe-step">
+            <div class="num-badge" style="margin-bottom:8px;width:24px;height:24px;font-size:12px">5</div>
+            <p class="pipe-tool" style="color:var(--amber)">Buffer / Later</p>
+            <p class="pipe-desc">Upload once, schedule across YouTube, Instagram Reels, TikTok, and Facebook Reels automatically. At 460 posts per client, bulk scheduling is not optional — manual posting would be a full week's work alone.</p>
+          </div>
+        </div>
+
+        <div class="sp a4">
+          <div class="callout-red">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff7a5a;margin-bottom:5px">One Thing AI Cannot Replace</p>
+            <p class="sm">Human review at every stage. A 5-minute check per batch to catch wrong stock footage, a script that does not fit the client's tone, or a factually incorrect detail. In regulated sectors — dental, medical, legal — one error in 115 videos is a real risk. Client sign-off on all scripts before any production begins is non-negotiable.</p>
+          </div>
+          <div class="callout-green">
+            <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:5px">Time Saving Per Client</p>
+            <p class="sm">The first client build takes longest — template creation, voice cloning setup, workflow testing. Each subsequent client is faster. <strong>Target: 5-7 hours per client</strong> for the full 115-video build once the pipeline is established. The one-off template investment pays back across all six clients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     S10: THE WEEKLY RHYTHM
+════════════════════════════════════════════════════════════ -->
+<div class="slide amb" id="s10">
+  <div class="si">
+    <div class="box">
+      <div class="tb">
+        <div class="tb-l">
+          <span style="font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">LAVENTUS</span>
+          <div class="ls"></div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Social &nbsp;·&nbsp; SEO &amp; AI Visibility</span>
+        </div>
+        <p class="sl">WEEKLY RHYTHM &nbsp;·&nbsp; 10 / 10</p>
+      </div>
+      <div class="content">
+        <p class="ey a1">The Weekly Rhythm</p>
+        <h2 class="a2" style="margin-bottom:5px">One person. Six clients. <span class="gt">A sustainable cadence.</span></h2>
+        <div class="gl a2"></div>
+        <p class="bt a2" style="margin-bottom:14px">The key is batching everything by task type, not by client. Doing all Reddit in one session, all LinkedIn in another, and all video production in a dedicated block is what makes this manageable. Context switching per client throughout the week is what causes this to collapse.</p>
+
+        <div class="sp a3" style="margin-bottom:12px">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Task</th>
+                <th>Approx. Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monday</strong></td>
+                <td>Reddit monitoring across all 6 clients — find questions, draft replies</td>
+                <td style="color:var(--blue)">1-1.5h</td>
+              </tr>
+              <tr>
+                <td><strong>Tuesday</strong></td>
+                <td>Post Reddit replies; write and schedule all 6 LinkedIn posts for the week</td>
+                <td style="color:var(--blue)">1.5-2h</td>
+              </tr>
+              <tr>
+                <td><strong>Wed-Thu</strong></td>
+                <td>Monthly citable asset for 1-2 clients (rotating); video production batch where scheduled</td>
+                <td style="color:var(--blue)">2-3h</td>
+              </tr>
+              <tr>
+                <td><strong>Friday</strong></td>
+                <td>Review what performed, light engagement, flag anything to escalate next week</td>
+                <td style="color:var(--blue)">30-45 mins</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="callout-green">
+              <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:5px">Pilot Approach</p>
+              <p class="sm">Do not attempt to run all six clients at full pace from day one. Start with <strong>one client end-to-end</strong> — ideally the one with the most FAQs already written and the clearest topic clusters. Stress-test the workflow, tighten the templates, then roll out two clients at a time. The first client takes the longest; each subsequent one is faster.</p>
+            </div>
+            <div class="callout-amber">
+              <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:5px">The Monthly Asset</p>
+              <p class="sm">Once per month per client, produce one genuinely citable piece — a short original data point, a clear framework, a contrarian take with evidence. Rotate across clients Wed-Thu. Push it on Reddit and LinkedIn that week. This is the content that earns unsolicited mentions — the highest-value signal for AI citation.</p>
+            </div>
+            <div class="callout-blue">
+              <p style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:5px">Expected Timeline to Results</p>
+              <p class="sm">Reddit and LinkedIn signals begin indexing immediately but compound over 3-6 months. YouTube transcript indexing is typically within 2-4 weeks. AI citation visibility — appearing in Perplexity, ChatGPT, and similar tools — typically shows meaningful improvement at the 4-6 month mark for consistent efforts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div><!-- /deck -->
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="nav" id="nav">
+  <button class="nb" id="prevBtn" onclick="go(-1)">&#8592;</button>
+  <div class="nd" id="dots"></div>
+  <button class="nb" id="nextBtn" onclick="go(1)">&#8594;</button>
+  <span class="nc" id="counter">1 / 10</span>
+</nav>
+
+<script>
+const TOTAL = 10;
+let cur = 0;
+
+const slides = Array.from({length: TOTAL}, (_, i) => document.getElementById('s' + (i + 1)));
+const dotsEl = document.getElementById('dots');
+const counter = document.getElementById('counter');
+
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('span');
+  d.className = 'ndot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur = (n + TOTAL) % TOTAL;
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  counter.textContent = (cur + 1) + ' / ' + TOTAL;
+  const els = slides[cur].querySelectorAll('.a1,.a2,.a3,.a4,.a5,.a6');
+  els.forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+}
+
+function go(dir) { goTo(cur + dir); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+}, {passive:true});
+</script>
+</body>
+</html>
